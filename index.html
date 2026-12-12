@@ -3314,7 +3314,6 @@
             align-items: start;
         }
         .product-gallery-main {
-            position: relative;
             width: 100%;
             aspect-ratio: 1 / 1;
             overflow: hidden;
@@ -3323,30 +3322,6 @@
             box-shadow: 0 18px 45px rgba(38,55,43,.10);
         }
         .product-gallery-main img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .product-gallery-nav {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 42px;
-            height: 42px;
-            display: grid;
-            place-items: center;
-            border: 1px solid rgba(255,255,255,.65);
-            border-radius: 50%;
-            background: rgba(255,255,255,.22);
-            color: #24382b;
-            font-size: 27px;
-            line-height: 1;
-            cursor: pointer;
-            backdrop-filter: blur(5px);
-            -webkit-backdrop-filter: blur(5px);
-            transition: background .2s ease;
-            z-index: 2;
-        }
-        .product-gallery-nav:hover { background: rgba(255,255,255,.58); }
-        .product-gallery-nav.prev { left: 12px; }
-        .product-gallery-nav.next { right: 12px; }
-        .product-gallery-nav:focus-visible { outline: 2px solid var(--gold, #b69a70); outline-offset: 3px; }
         .product-gallery-thumbs {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -4028,10 +4003,10 @@
 
                 <article class="product-card" role="button" tabindex="0" onclick="openProductDetail(4)"
                     onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductDetail(4)}">
-                    <div class="product-image"><img src="assets/pot4.png" alt="A2 Gir Cow Ghee 1 Litre"></div>
+                    <div class="product-image"><img src="assets/pot2.png" alt="A2 Gir Cow Ghee 1 Litre"></div>
                     <div class="product-info">
                         <div>
-                            <h3>A2 Gir Cow Ghee – 1 Litre</h3>
+                            <h3 style="font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;">A2 Gir Cow Ghee – 1 Litre</h3>
                             <p style="font-size:9px;font-weight:600;">PURE A2 GIR COW GHEE</p>
                             <p>Traditional Bilona method</p>
                         </div>
@@ -4359,16 +4334,13 @@
         </header>
         <div class="product-detail-layout">
             <div class="product-detail-gallery">
-                <div class="product-gallery-main">
-                    <img id="detailMainImage" src="assets/pot4.png" alt="A2 Gir Cow Ghee">
-                    <button class="product-gallery-nav prev" type="button" aria-label="Previous product photo" onclick="changeDetailGalleryImage(-1)">‹</button>
-                    <button class="product-gallery-nav next" type="button" aria-label="Next product photo" onclick="changeDetailGalleryImage(1)">›</button>
+                <div class="product-gallery-main"><img id="detailMainImage" src="assets/pot4.png" alt="A2 Gir Cow Ghee">
                 </div>
                 <div class="product-gallery-thumbs" id="detailThumbnails"></div>
             </div>
             <div class="product-detail-info">
                 <p class="product-detail-kicker">ARKAAGO · PURE & TRADITIONAL</p>
-                <h1 id="detailProductName">A2 Gir Cow Ghee – 1 Litre</h1>
+                <h1 style="font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;" id="detailProductName">A2 Gir Cow Ghee – 1 Litre</h1>
                 <div class="product-detail-rating">★★★★★ <span>4.9 · reviews</span></div>
                 <div class="product-detail-price" id="detailProductPrice">₹1,700</div>
                   <div class="product-price-offer"><span class="product-price-original">₹2,300</span><span
@@ -5077,7 +5049,12 @@ I would like to place an order:
 
                 total += itemTotal;
 
-                message += `Product: ${item.name}
+                // message += `Product: ${item.name}
+                const orderProductName = item.name === "The Arkaago Jar"
+    ? "The Arkaago Ghee Jar"
+    : item.name;
+
+message += `Product: ${orderProductName}
 Quantity: ${quantity}
 Price: ₹${price.toLocaleString("en-IN")}
 
@@ -5135,9 +5112,6 @@ Please confirm my order.`;
         };
         let activeDetailProduct = arkaagoProducts[4];
         let detailQuantity = 1;
-        let detailGalleryImages = [];
-        let detailGalleryIndex = 0;
-        let detailGalleryTimer = null;
 
 
         function renderDetailRecommendations(currentProductId) {
@@ -5195,31 +5169,6 @@ Please confirm my order.`;
             });
         }
 
-        function showDetailGalleryImage(index) {
-            if (!detailGalleryImages.length) return;
-            detailGalleryIndex = (index + detailGalleryImages.length) % detailGalleryImages.length;
-            const src = detailGalleryImages[detailGalleryIndex];
-            document.getElementById("detailMainImage").src = src;
-            const thumbs = document.getElementById("detailThumbnails");
-            thumbs.querySelectorAll("button").forEach((button, i) => {
-                button.classList.toggle("active", i === detailGalleryIndex);
-            });
-        }
-
-        function changeDetailGalleryImage(direction) {
-            showDetailGalleryImage(detailGalleryIndex + direction);
-        }
-
-        function startDetailGalleryAutoplay() {
-            if (detailGalleryTimer) clearInterval(detailGalleryTimer);
-            detailGalleryTimer = setInterval(() => {
-                const page = document.getElementById("productDetailPage");
-                if (page && page.classList.contains("is-open")) {
-                    showDetailGalleryImage(detailGalleryIndex + 1);
-                }
-            }, 3000);
-        }
-
         function openProductDetail(id) {
             const product = arkaagoProducts[id];
             if (!product) return;
@@ -5239,9 +5188,7 @@ Please confirm my order.`;
                     <li>No artificial colour or preservatives</li>
                     <li>Ideal for daily cooking and pooja rituals</li>
                 </ul>`;
-            detailGalleryImages = [product.image, "assets/pot.png", "assets/file_000000001e3c821189255ad72df90e31.png", product.image];
-            detailGalleryIndex = 0;
-            const gallery = detailGalleryImages;
+            const gallery = [product.image, "assets/pot.png", "assets/file_000000001e3c821189255ad72df90e31.png", "assets/pot4.png"];
             const thumbs = document.getElementById("detailThumbnails");
             thumbs.innerHTML = "";
             gallery.forEach((src, index) => {
@@ -5255,7 +5202,9 @@ Please confirm my order.`;
                 image.onerror = function () { this.src = product.image; };
                 button.appendChild(image);
                 button.addEventListener("click", () => {
-                    showDetailGalleryImage(index);
+                    document.getElementById("detailMainImage").src = src;
+                    thumbs.querySelectorAll("button").forEach(item => item.classList.remove("active"));
+                    button.classList.add("active");
                 });
                 thumbs.appendChild(button);
             });
@@ -5263,7 +5212,6 @@ Please confirm my order.`;
             const page = document.getElementById("productDetailPage");
             page.classList.add("is-open");
             page.setAttribute("aria-hidden", "false");
-            startDetailGalleryAutoplay();
             document.body.classList.add("checkout-open");
             page.scrollTop = 0;
         }
@@ -5273,10 +5221,6 @@ Please confirm my order.`;
             if (!page) return;
             page.classList.remove("is-open");
             page.setAttribute("aria-hidden", "true");
-            if (detailGalleryTimer) {
-                clearInterval(detailGalleryTimer);
-                detailGalleryTimer = null;
-            }
             document.body.classList.remove("checkout-open");
         }
 
