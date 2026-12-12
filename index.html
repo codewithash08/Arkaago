@@ -4016,7 +4016,7 @@
                         </div>
                     </div>
                     <button class="add-button" data-product-id="4"
-                        onclick="event.stopPropagation();addToBag(4,'A2 Gir Cow Ghee – 1 Litre',1900,'assets/pot4.png')">Add
+                        onclick="event.stopPropagation();addToBag(4,'A2 Gir Cow Ghee – 1 Litre',1700,'assets/pot2.png')">Add
                         to Bag +</button>
                 </article>
 
@@ -4461,6 +4461,9 @@
 
             if (!Array.isArray(cart)) {
                 cart = [];
+            } else {
+                cart = cart.map(item => Number(item.id) === 4 ? { ...item, price: 1700 } : item);
+                localStorage.setItem("arkaagoCart", JSON.stringify(cart));
             }
         } catch (error) {
             cart = [];
@@ -4541,6 +4544,7 @@
             let existingItem = cart.find(item => Number(item.id) === Number(id));
 
             if (existingItem) {
+                existingItem.price = price;
                 existingItem.quantity += quantity;
             } else {
                 cart.push({
@@ -5105,7 +5109,7 @@ Please confirm my order.`;
            PRODUCT DETAIL PAGE + DEMO CATALOGUE
         ========================================= */
         const arkaagoProducts = {
-            4: { id: 4, name: "A2 Gir Cow Ghee – 1 Litre", price: 1700, originalPrice: 2649, discount: "28% OFF", image: "assets/pot2.png", pack: "1 Litre" },
+            4: { id: 4, name: "A2 Gir Cow Ghee – 1 Litre", price: 1700, originalPrice: 2300, discount: "26% OFF", image: "assets/pot2.png", pack: "1 Litre" },
             // 5: { id: 5, name: "A2 Gir Cow Ghee – 500 ml", price: 1249, originalPrice: 1749, discount: "28% OFF", image: "assets/pot4.png", pack: "500 ml" },
             // 6: { id: 6, name: "A2 Gir Cow Ghee – 2.5 Litre", price: 5550, originalPrice: 7699, discount: "28% OFF", image: "assets/pot4.png", pack: "2.5 Litre" },
             // 7: { id: 7, name: "A2 Gir Cow Ghee – 5 Litre", price: 10500, originalPrice: 14599, discount: "28% OFF", image: "assets/pot4.png", pack: "5 Litre" }
