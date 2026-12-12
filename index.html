@@ -3831,6 +3831,51 @@
 }
 
 
+    
+        /* Product gallery carousel with prev/next buttons, auto-advance & thumbnail sync */
+        .product-gallery-main {
+            position: relative;
+        }
+        .product-carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid rgba(38, 55, 43, 0.22);
+            background: rgba(250, 249, 245, 0.9);
+            color: #24382b;
+            font-size: 20px;
+            line-height: 1;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+            transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+        }
+        .product-carousel-btn:hover {
+            background: #24382b;
+            color: #ffffff;
+            transform: translateY(-50%) scale(1.06);
+        }
+        .product-carousel-btn.prev {
+            left: 12px;
+        }
+        .product-carousel-btn.next {
+            right: 12px;
+        }
+        html[data-theme="dark"] .product-carousel-btn {
+            background: rgba(24, 34, 26, 0.88);
+            color: #f0eee6;
+            border-color: rgba(255, 255, 255, 0.22);
+        }
+        html[data-theme="dark"] .product-carousel-btn:hover {
+            background: #c5a77a;
+            color: #111812;
+        }
+
     </style>
 </head>
 
@@ -4026,26 +4071,6 @@
                         to Bag +</button>
                 </article>
 
-                <!-- <article class="product-card" role="button" tabindex="0" onclick="openProductDetail(5)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductDetail(5)}">
-                    <div class="product-image"><img src="assets/pot4.png" alt="A2 Gir Cow Ghee 500 ml"></div>
-                    <div class="product-info"><div><h3>A2 Gir Cow Ghee – 500 ml</h3><p style="font-size:9px;font-weight:600;">PURE A2 GIR COW GHEE</p><p>Traditional Bilona method</p></div><div class="product-price-block"><strong class="product-price-current">₹1,249</strong><div class="product-price-offer"><span class="product-price-original">₹1,749</span><span class="product-price-discount">28% OFF</span></div></div></div>
-                    <button class="add-button" data-product-id="5" onclick="event.stopPropagation();addToBag(5,'A2 Gir Cow Ghee – 500 ml',1249,'assets/pot4.png')">Add to Bag +</button>
-                </article>
-
-                <article class="product-card" role="button" tabindex="0" onclick="openProductDetail(6)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductDetail(6)}">
-                    <div class="product-image"><img src="assets/pot4.png" alt="A2 Gir Cow Ghee 2.5 Litre"></div>
-                    <div class="product-info"><div><h3>A2 Gir Cow Ghee – 2.5 Litre</h3><p style="font-size:9px;font-weight:600;">FAMILY PACK</p><p>Traditional Bilona method</p></div><div class="product-price-block"><strong class="product-price-current">₹5,550</strong><div class="product-price-offer"><span class="product-price-original">₹7,699</span><span class="product-price-discount">28% OFF</span></div></div></div>
-                    <button class="add-button" data-product-id="6" onclick="event.stopPropagation();addToBag(6,'A2 Gir Cow Ghee – 2.5 Litre',5550,'assets/pot4.png')">Add to Bag +</button>
-                </article>
-
-                <article class="product-card" role="button" tabindex="0" onclick="openProductDetail(7)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductDetail(7)}">
-                    <div class="product-image"><img src="assets/pot4.png" alt="A2 Gir Cow Ghee 5 Litre"></div>
-                    <div class="product-info"><div><h3>A2 Gir Cow Ghee – 5 Litre</h3><p style="font-size:9px;font-weight:600;">VALUE FAMILY PACK</p><p>Traditional Bilona method</p></div><div class="product-price-block"><strong class="product-price-current">₹10,500</strong><div class="product-price-offer"><span class="product-price-original">₹14,599</span><span class="product-price-discount">28% OFF</span></div></div></div>
-                    <button class="add-button" data-product-id="7" onclick="event.stopPropagation();addToBag(7,'A2 Gir Cow Ghee – 5 Litre',10500,'assets/pot4.png')">Add to Bag +</button>
-                </article>
-
-                -->
-
                 <article class="future-product-card">
                     <p class="eyebrow">SOMETHING NEW IS GROWING</p>
                     <h3>More goodness <em>coming soon.</em></h3>
@@ -4131,31 +4156,6 @@
             </div>
 
         </section>
-
-
-
-
-        <!-- ARKAAGO IMPACT STATISTICS -->
-        <!-- <section class="impact-section" id="impact" aria-label="Arkaago impact statistics">
-            <div class="impact-grid">
-                <article class="impact-item">
-                    <span class="impact-number" data-target="5000" data-suffix="+">0</span>
-                    <p class="impact-label">Farming Families<br>Connected</p>
-                </article>
-                <article class="impact-item">
-                    <span class="impact-number" data-target="90" data-suffix="+">0</span>
-                    <p class="impact-label">Quality Checks</p>
-                </article>
-                <article class="impact-item">
-                    <span class="impact-number" data-target="100" data-suffix="%">0</span>
-                    <p class="impact-label">Free from<br>Preservatives</p>
-                </article>
-                <article class="impact-item">
-                    <span class="impact-number" data-target="27000" data-suffix="+">0</span>
-                    <p class="impact-label">People Trust Namo<br>Narayana</p>
-                </article>
-            </div>
-        </section> -->
 
 
         <!-- FREQUENTLY ASKED QUESTIONS (placed immediately before the footer) -->
@@ -4340,7 +4340,10 @@
         </header>
         <div class="product-detail-layout">
             <div class="product-detail-gallery">
-                <div class="product-gallery-main"><img id="detailMainImage" src="assets/pot4.png" alt="A2 Gir Cow Ghee">
+                <div class="product-gallery-main">
+                    <button class="product-carousel-btn prev" type="button" id="detailPrevSlide" onclick="prevDetailSlide()" aria-label="Previous product image">‹</button>
+                    <img id="detailMainImage" src="assets/pot4.png" alt="A2 Gir Cow Ghee">
+                    <button class="product-carousel-btn next" type="button" id="detailNextSlide" onclick="nextDetailSlide()" aria-label="Next product image">›</button>
                 </div>
                 <div class="product-gallery-thumbs" id="detailThumbnails"></div>
             </div>
@@ -5059,7 +5062,6 @@ I would like to place an order:
 
                 total += itemTotal;
 
-                // message += `Product: ${item.name}
                 const orderProductName = item.name === "The Arkaago Jar"
     ? "The Arkaago Ghee Jar"
     : item.name;
@@ -5115,13 +5117,59 @@ Please confirm my order.`;
            PRODUCT DETAIL PAGE + DEMO CATALOGUE
         ========================================= */
         const arkaagoProducts = {
-            4: { id: 4, name: "A2 Gir Cow Ghee – 1 Litre", price: 1700, originalPrice: 2300, discount: "26% OFF", image: "assets/pot2.png", pack: "1 Litre" },
-            // 5: { id: 5, name: "A2 Gir Cow Ghee – 500 ml", price: 1249, originalPrice: 1749, discount: "28% OFF", image: "assets/pot4.png", pack: "500 ml" },
-            // 6: { id: 6, name: "A2 Gir Cow Ghee – 2.5 Litre", price: 5550, originalPrice: 7699, discount: "28% OFF", image: "assets/pot4.png", pack: "2.5 Litre" },
-            // 7: { id: 7, name: "A2 Gir Cow Ghee – 5 Litre", price: 10500, originalPrice: 14599, discount: "28% OFF", image: "assets/pot4.png", pack: "5 Litre" }
+            4: { id: 4, name: "A2 Gir Cow Ghee – 1 Litre", price: 1700, originalPrice: 2300, discount: "26% OFF", image: "assets/pot2.png", pack: "1 Litre" }
         };
         let activeDetailProduct = arkaagoProducts[4];
         let detailQuantity = 1;
+        let detailGalleryImages = [];
+        let detailSlideIndex = 0;
+        let detailAutoTimer = null;
+        const DETAIL_AUTO_INTERVAL_MS = 3500;
+
+        function stopDetailAutoCarousel() {
+            if (detailAutoTimer) {
+                clearInterval(detailAutoTimer);
+                detailAutoTimer = null;
+            }
+        }
+
+        function startDetailAutoCarousel() {
+            stopDetailAutoCarousel();
+            if (!detailGalleryImages.length) return;
+            detailAutoTimer = setInterval(() => {
+                const page = document.getElementById("productDetailPage");
+                if (!page || !page.classList.contains("is-open")) {
+                    stopDetailAutoCarousel();
+                    return;
+                }
+                setDetailSlide(detailSlideIndex + 1, false);
+            }, DETAIL_AUTO_INTERVAL_MS);
+        }
+
+        function setDetailSlide(index, resetTimer = true) {
+            if (!detailGalleryImages.length) return;
+            const total = detailGalleryImages.length;
+            detailSlideIndex = ((index % total) + total) % total;
+            const src = detailGalleryImages[detailSlideIndex];
+            const mainImg = document.getElementById("detailMainImage");
+            if (mainImg && activeDetailProduct) {
+                mainImg.src = src;
+                mainImg.alt = `${activeDetailProduct.name} view ${detailSlideIndex + 1}`;
+            }
+            const thumbs = document.querySelectorAll("#detailThumbnails button");
+            thumbs.forEach((item, idx) => item.classList.toggle("active", idx === detailSlideIndex));
+            if (resetTimer) {
+                startDetailAutoCarousel();
+            }
+        }
+
+        function nextDetailSlide() {
+            setDetailSlide(detailSlideIndex + 1, true);
+        }
+
+        function prevDetailSlide() {
+            setDetailSlide(detailSlideIndex - 1, true);
+        }
 
 
         function renderDetailRecommendations(currentProductId) {
@@ -5199,6 +5247,8 @@ Please confirm my order.`;
                     <li>Ideal for daily cooking and pooja rituals</li>
                 </ul>`;
             const gallery = [product.image, "assets/pot.png", "assets/file_000000001e3c821189255ad72df90e31.png", "assets/pot4.png"];
+            detailGalleryImages = gallery;
+            detailSlideIndex = 0;
             const thumbs = document.getElementById("detailThumbnails");
             thumbs.innerHTML = "";
             gallery.forEach((src, index) => {
@@ -5212,9 +5262,7 @@ Please confirm my order.`;
                 image.onerror = function () { this.src = product.image; };
                 button.appendChild(image);
                 button.addEventListener("click", () => {
-                    document.getElementById("detailMainImage").src = src;
-                    thumbs.querySelectorAll("button").forEach(item => item.classList.remove("active"));
-                    button.classList.add("active");
+                    setDetailSlide(index, true);
                 });
                 thumbs.appendChild(button);
             });
@@ -5224,9 +5272,11 @@ Please confirm my order.`;
             page.setAttribute("aria-hidden", "false");
             document.body.classList.add("checkout-open");
             page.scrollTop = 0;
+            setDetailSlide(0, true);
         }
 
         function closeProductDetail() {
+            stopDetailAutoCarousel();
             const page = document.getElementById("productDetailPage");
             if (!page) return;
             page.classList.remove("is-open");
@@ -5520,12 +5570,6 @@ Please confirm my order.`;
         renderBag();
         updateAddButtonStates();
     </script>
-    <!-- <script src="script.js"></script> -->
-
-
-
-
-    <!-- <script src="script.js"></script> -->
 
 </body>
 
