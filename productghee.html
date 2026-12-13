@@ -5494,8 +5494,18 @@ Please confirm my order.`;
 
         function buyDetailProductNow() {
             if (!activeDetailProduct) return;
-            addToBag(activeDetailProduct.id, activeDetailProduct.name, activeDetailProduct.price, activeDetailProduct.image, detailQuantity);
-            closeProductDetail();
+
+            // Add the selected product, then open checkout on this same page.
+            // Do not call closeProductDetail() here because it redirects to index.html.
+            addToBag(
+                activeDetailProduct.id,
+                activeDetailProduct.name,
+                activeDetailProduct.price,
+                activeDetailProduct.image,
+                detailQuantity
+            );
+
+            renderCheckout();
             openCheckout();
         }
 
