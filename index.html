@@ -3884,6 +3884,151 @@
             color: #111812;
         }
 
+
+
+        /* =========================================
+           ARKAAGO FLOATING MINI CART — EXTRA COMPACT
+        ========================================= */
+        .arka-floating-cart {
+            position: fixed;
+            left: 50%;
+            bottom: max(12px, env(safe-area-inset-bottom));
+            z-index: 9000;
+            width: min(184px, calc(100vw - 130px));
+            min-height: 58px;
+            padding: 7px 7px 7px 8px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            border: 1px solid rgba(255,255,255,.13);
+            border-radius: 100px;
+            background: #102d25;
+            color: #fff;
+            box-shadow: 0 7px 20px rgba(12, 34, 25, .22);
+            font-family: "Manrope", sans-serif;
+            text-align: left;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translate(-50%, 18px) scale(.97);
+            transition: opacity .3s ease, transform .38s cubic-bezier(.2,.8,.2,1), visibility .3s ease;
+        }
+        .arka-floating-cart.is-visible {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translate(-50%, 0) scale(1);
+        }
+        .floating-cart-thumb-wrap {
+            width: 32px;
+            height: 32px;
+            flex: 0 0 32px;
+            overflow: hidden;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #f2e9d8;
+            border: 1px solid rgba(255,255,255,.18);
+        }
+        .floating-cart-thumb {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .floating-cart-thumb-placeholder {
+            color: #26372b;
+            font: 700 16px "Cormorant Garamond", serif;
+        }
+        .floating-cart-summary {
+            min-width: 0;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            gap: 1px;
+        }
+        .floating-cart-count {
+            color: #c5c9c2;
+            font-size: 8px;
+            line-height: 1.2;
+            font-weight: 500;
+            letter-spacing: .1px;
+            white-space: nowrap;
+        }
+        .floating-cart-total {
+            color: #fff;
+            font-size: 16px;
+            line-height: 1.15;
+            font-weight: 800;
+            letter-spacing: 0;
+            white-space: nowrap;
+        }
+        .floating-cart-action {
+            width: 48px;
+            height: 36px;
+            flex: 0 0 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 60px;
+            background: #f5a000;
+            color: #1b2e23;
+            transition: background .25s ease, transform .25s ease;
+        }
+        .floating-cart-action svg { width: 21px; height: 21px; }
+        .arka-floating-cart:hover .floating-cart-action {
+            background: #ffb21c;
+            transform: translateX(2px);
+        }
+        .arka-floating-cart:focus-visible {
+            outline: 2px solid #f5a000;
+            outline-offset: 3px;
+        }
+        body.checkout-open .arka-floating-cart { display: none; }
+        @media (max-width: 600px) {
+            .arka-floating-cart {
+                width: min(190px, calc(100vw - 150px));
+                height: 58px;
+                min-height: 58px;
+                bottom: max(10px, env(safe-area-inset-bottom));
+                padding: 6px 7px;
+                gap: 6px;
+            }
+            .floating-cart-thumb-wrap {
+                width: 32px;
+                height: 32px;
+                flex-basis: 32px;
+            }
+            .floating-cart-summary {
+                flex: 1 1 auto;
+                min-width: 0;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+            }
+            .floating-cart-count { font-size: 9px; }
+            .floating-cart-total { font-size: 15px; }
+            .floating-cart-action {
+                width: 64px;
+                height: 44px;
+                flex: 0 0 64px;
+            }
+            .floating-cart-action svg { width: 20px; height: 20px; }
+        }
+        @media (max-width: 360px) {
+            .arka-floating-cart { width: min(180px, calc(100vw - 142px)); gap: 5px; }
+            .floating-cart-thumb-wrap { width: 30px; height: 30px; flex-basis: 30px; }
+            .floating-cart-total { font-size: 14px; }
+            .floating-cart-action { width: 58px; height: 44px; flex-basis: 58px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .arka-floating-cart, .floating-cart-action { transition: none !important; }
+        }
+
     </style>
 </head>
 
@@ -4514,38 +4659,64 @@
             }
             const detailBagCount = document.getElementById("detailBagCount");
             if (detailBagCount) detailBagCount.textContent = count;
+
+            updateFloatingCart();
         }
 
 
-        let bagToastTimer;
+        /* =========================================
+           FLOATING BOTTOM CART BAR
+           Stays visible while the cart has products.
+        ========================================= */
+        function updateFloatingCart() {
+            let floatingCart = document.getElementById("arkaFloatingCart");
 
-        function showBagToast(productName, quantity) {
-
-            let toast = document.getElementById("bagToast");
-
-            if (!toast) {
-
-                toast = document.createElement("div");
-
-                toast.id = "bagToast";
-                toast.className = "bag-toast";
-
-                toast.setAttribute("role", "status");
-                toast.setAttribute("aria-live", "polite");
-
-                document.body.appendChild(toast);
+            if (!floatingCart) {
+                floatingCart = document.createElement("button");
+                floatingCart.id = "arkaFloatingCart";
+                floatingCart.className = "arka-floating-cart";
+                floatingCart.type = "button";
+                floatingCart.setAttribute("aria-label", "Open shopping cart");
+                floatingCart.addEventListener("click", openCheckout);
+                document.body.appendChild(floatingCart);
             }
 
-            toast.textContent =
-                `✓ ${productName} added to your bag · Qty ${quantity}`;
+            const itemCount = cart.reduce(
+                (sum, item) => sum + Number(item.quantity || 0), 0
+            );
 
-            toast.classList.add("show");
+            if (!itemCount) {
+                floatingCart.classList.remove("is-visible");
+                floatingCart.setAttribute("aria-hidden", "true");
+                return;
+            }
 
-            clearTimeout(bagToastTimer);
+            const total = cart.reduce(
+                (sum, item) => sum + (Number(item.price) || 0) * (Number(item.quantity) || 0), 0
+            );
+            const firstItem = cart[0];
+            const image = firstItem.image || "";
+            const itemLabel = itemCount === 1 ? "item" : "items";
 
-            bagToastTimer = setTimeout(() => {
-                toast.classList.remove("show");
-            }, 2200);
+            floatingCart.innerHTML = `
+                <span class="floating-cart-thumb-wrap">
+                    ${image
+                        ? `<img class="floating-cart-thumb" src="${image}" alt="${firstItem.name || 'Cart product'}">`
+                        : `<span class="floating-cart-thumb-placeholder">A</span>`}
+                </span>
+                <span class="floating-cart-summary">
+                    <span class="floating-cart-count">${itemCount} ${itemLabel}</span>
+                    <strong class="floating-cart-total">${formatPrice(total)}</strong>
+                </span>
+                <span class="floating-cart-action" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 1.9-1.4L21 8H6"/>
+                        <path d="M10 21h.01M18 21h.01M14 10l3 3-3 3M17 13h-6"/>
+                    </svg>
+                </span>`;
+
+            floatingCart.setAttribute("aria-hidden", "false");
+            requestAnimationFrame(() => floatingCart.classList.add("is-visible"));
         }
 
 
@@ -4582,7 +4753,6 @@
 
             updateAddButtonStates();
 
-            showBagToast(name, existingItem.quantity);
         }
 
 
