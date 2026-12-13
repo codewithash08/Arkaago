@@ -4206,8 +4206,8 @@
 
             <div class="product-grid">
 
-                <article class="product-card" role="button" tabindex="0" onclick="openProductDetail(4)"
-                    onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductDetail(4)}">
+                <article class="product-card" role="button" tabindex="0" onclick="window.location.href='productghee.html'"
+                    onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='productghee.html'}">
                     <div class="product-image"><img src="assets/pot2.png" alt="A2 Gir Cow Ghee 1 Litre"></div>
                     <div class="product-info">
                         <div>
@@ -4482,63 +4482,6 @@
 
     </aside>
 
-
-    <!-- PRODUCT DETAIL PAGE: opened when a product card is selected -->
-    <section class="product-detail-page" id="productDetailPage" aria-hidden="true">
-        <header class="product-detail-topbar">
-            <button class="product-detail-back" type="button" onclick="closeProductDetail()">← BACK TO SHOP</button>
-            <a class="product-detail-brand" href="#home" onclick="closeProductDetail()"><img
-                    src="assets/arkaago-logo.png" alt="Arkaago"></a>
-            <button class="product-detail-bag" type="button" onclick="closeProductDetail();openBag()">Bag · <span
-                    id="detailBagCount">0</span></button>
-        </header>
-        <div class="product-detail-layout">
-            <div class="product-detail-gallery">
-                <div class="product-gallery-main">
-                    <button class="product-carousel-btn prev" type="button" id="detailPrevSlide" onclick="prevDetailSlide()" aria-label="Previous product image">‹</button>
-                    <img id="detailMainImage" src="assets/pot4.png" alt="A2 Gir Cow Ghee">
-                    <button class="product-carousel-btn next" type="button" id="detailNextSlide" onclick="nextDetailSlide()" aria-label="Next product image">›</button>
-                </div>
-                <div class="product-gallery-thumbs" id="detailThumbnails"></div>
-            </div>
-            <div class="product-detail-info">
-                <p class="product-detail-kicker">ARKAAGO · PURE & TRADITIONAL</p>
-                <h1 style="font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;" id="detailProductName">A2 Gir Cow Ghee – 1 Litre</h1>
-                <div class="product-detail-rating">★★★★★ <span>4.9 · reviews</span></div>
-                <div class="product-detail-price" id="detailProductPrice">₹1,700</div>
-                  <div class="product-price-offer"><span class="product-price-original">₹2,300</span><span
-                                    class="product-price-discount">26% OFF</span></div>
-              
-                <p class="product-detail-tax">Inclusive of all taxes</p>
-                <div class="product-detail-description" id="detailProductDescription"></div>
-                <div class="product-detail-quantity-row">
-                    <div class="product-detail-quantity"><button type="button" onclick="changeDetailQuantity(-1)"
-                            aria-label="Decrease quantity">−</button><span id="detailQuantity">1</span><button
-                            type="button" onclick="changeDetailQuantity(1)" aria-label="Increase quantity">+</button>
-                    </div>
-                    <span class="product-detail-stock">✓ In stock · Ready to order</span>
-                </div>
-                <div class="product-detail-actions">
-                    <button class="product-detail-add" type="button" onclick="addDetailProductToBag()">Add to
-                        Cart</button>
-                    <button class="product-detail-buy" type="button" onclick="buyDetailProductNow()">Buy Now ↗</button>
-                </div>
-            </div>
-        </div>
-        <section class="detail-recommendations" aria-labelledby="detailRecommendationsTitle">
-            <div class="detail-recommendations-heading">
-                <p class="product-detail-kicker">DISCOVER MORE</p>
-                <h2 id="detailRecommendationsTitle">You May Also Like</h2>
-                <p>Explore more from the Arkaago collection.</p>
-            </div>
-            <div class="detail-recommendations-grid" id="detailRecommendationsGrid"></div>
-        </section>
-        <div class="product-detail-benefits">
-            <div>🚚<strong>Safe Delivery</strong>Across India</div>
-            <div>🌿<strong>Bilona Method</strong>Traditional process</div>
-            <div>♡<strong>Made with Care</strong>For your family</div>
-        </div>
-    </section>
 
     <!-- FULL-SCREEN CHECKOUT -->
     <section class="arka-checkout" id="arkaCheckout" aria-hidden="true">
