@@ -1379,7 +1379,8 @@
             display: block;
         }
 
-        body.checkout-open {
+        body.checkout-open,
+        body.product-detail-open {
             overflow: hidden;
         }
 
@@ -5448,7 +5449,7 @@ Please confirm my order.`;
             const page = document.getElementById("productDetailPage");
             page.classList.add("is-open");
             page.setAttribute("aria-hidden", "false");
-            document.body.classList.add("checkout-open");
+            document.body.classList.add("product-detail-open");
             page.scrollTop = 0;
             setDetailSlide(0, true);
         }
@@ -5459,7 +5460,7 @@ Please confirm my order.`;
             if (!page) return;
             page.classList.remove("is-open");
             page.setAttribute("aria-hidden", "true");
-            document.body.classList.remove("checkout-open");
+            document.body.classList.remove("product-detail-open");
         }
 
         function changeDetailQuantity(change) {
@@ -5469,8 +5470,24 @@ Please confirm my order.`;
 
         function addDetailProductToBag() {
             if (!activeDetailProduct) return;
-            addToBag(activeDetailProduct.id, activeDetailProduct.name, activeDetailProduct.price, activeDetailProduct.image, detailQuantity);
-            document.getElementById("detailBagCount").textContent = cart.reduce((sum, item) => sum + Number(item.quantity || 0), 0);
+
+            // Use the exact same cart flow as homepage product cards.
+            // This updates storage, bag count, checkout, button states and the floating mini-cart.
+            addToBag(
+                activeDetailProduct.id,
+                activeDetailProduct.name,
+                activeDetailProduct.price,
+                activeDetailProduct.image,
+                detailQuantity
+            );
+
+            const detailBagCount = document.getElementById("detailBagCount");
+            if (detailBagCount) {
+                detailBagCount.textContent = cart.reduce(
+                    (sum, item) => sum + Number(item.quantity || 0),
+                    0
+                );
+            }
         }
 
         function buyDetailProductNow() {
