@@ -1,10 +1,15 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
+  <!-- ARKAAGO Homepage -->
   <url>
     <loc>https://arkaago.in/</loc>
   </url>
 
-
+  <!-- ARKAAGO Ghee Product Page -->
+  <url>
+    <loc>https://arkaago.in/productghee.html</loc>
+  </url>
 
 </urlset>
