@@ -6,10 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
    
-    <title>ARKAAGO | Official Website – Pure A2 Gir Cow Ghee</title>
+    <title>ARKAAGO – Pure A2 Gir Cow Ghee | Traditional Bilona Ghee</title>
 
-<meta name="description"
-content="Welcome to ARKAAGO – Official Website. Discover Pure A2 Gir Cow Ghee and our traditional Bilona preparation.">
+<meta name="description" content="Discover ARKAAGO Pure A2 Gir Cow Ghee, traditionally prepared using the Bilona method. Explore authentic taste and quality for your family.">
 
 <!-- Google Search Favicon -->
 <link rel="icon" type="image/png" sizes="512x512"
@@ -27,23 +26,6 @@ content="Welcome to ARKAAGO – Official Website. Discover Pure A2 Gir Cow Ghee 
     <link
         href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-    
-
-<!-- ARKAAGO Organization Schema -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "ARKAAGO",
-  "url": "https://arkaago.in/",
-  "logo": "https://arkaago.in/assets/googlepfp.png",
-  "sameAs": [
-    "https://www.instagram.com/arkaago.official/"
-  ]
-}
-</script>
-
-
 
     <style>
          * {
@@ -3516,6 +3498,12 @@ content="Welcome to ARKAAGO – Official Website. Discover Pure A2 Gir Cow Ghee 
             letter-spacing: -2px;
             font-variant-numeric: tabular-nums;
         }
+        .impact-number.impact-word {
+            font-family: "Manrope", sans-serif;
+            font-size: clamp(30px, 4.2vw, 52px);
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
         .impact-label {
             max-width: 360px;
             margin-top: 22px;
@@ -3526,12 +3514,24 @@ content="Welcome to ARKAAGO – Official Website. Discover Pure A2 Gir Cow Ghee 
             line-height: 1.55;
             letter-spacing: 1px;
         }
+        .impact-label-only {
+            max-width: 390px;
+            margin: 0;
+            color: #fffdf5;
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: clamp(30px, 4vw, 48px);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: .2px;
+        }
         .impact-item.is-counting .impact-number { text-shadow: 0 0 24px rgba(193, 220, 166, .18); }
         @media (max-width: 600px) {
             .impact-section { padding: 48px 5%; }
             .impact-item { min-height: 175px; padding: 24px 10px; }
             .impact-number { font-size: clamp(43px, 12vw, 62px); letter-spacing: -1px; }
+            .impact-number.impact-word { font-size: clamp(22px, 7vw, 34px); letter-spacing: 1px; }
             .impact-label { margin-top: 14px; font-size: 12px; letter-spacing: .4px; }
+            .impact-label-only { margin: 0; font-size: clamp(23px, 6vw, 31px); line-height: 1.2; letter-spacing: 0; }
         }
         @media (prefers-reduced-motion: reduce) {
             .impact-number { transition: none !important; }
@@ -4051,6 +4051,36 @@ content="Welcome to ARKAAGO – Official Website. Discover Pure A2 Gir Cow Ghee 
             .arka-floating-cart, .floating-cart-action { transition: none !important; }
         }
 
+
+
+        /* PREMIUM HERO HEADING — styling only; keeps the original H1 text */
+        .hero-right h1 {
+            max-width: 680px;
+            margin: 0;
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: clamp(2.7rem, 5.2vw, 4.65rem);
+            font-weight: 600;
+            line-height: 0.99;
+            letter-spacing: -0.035em;
+            color: #173d2b;
+            text-wrap: balance;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        html[data-theme="dark"] .hero-right h1 {
+            color: #f1eee4;
+        }
+
+        @media (max-width: 768px) {
+            .hero-right h1 {
+                max-width: 100%;
+                font-size: clamp(2.45rem, 10vw, 3.65rem);
+                line-height: 1.02;
+                letter-spacing: -0.03em;
+            }
+        }
+
     </style>
 </head>
 
@@ -4329,6 +4359,26 @@ content="Welcome to ARKAAGO – Official Website. Discover Pure A2 Gir Cow Ghee 
 
         </section>
 
+
+        <!-- ARKAAGO TRUST & QUALITY: placed between Our Promise and FAQ -->
+        <section class="impact-section" id="impact" aria-label="Arkaago quality and trust highlights">
+            <div class="impact-grid">
+                <article class="impact-item impact-item-text-only">
+                    <p class="impact-label impact-label-only">Lab Tested</p>
+                </article>
+                <article class="impact-item">
+                    <span class="impact-number" data-target="10000" data-suffix="+">0</span>
+                    <p class="impact-label">Customers Trust Arkaago</p>
+                </article>
+                <article class="impact-item">
+                    <span class="impact-number" data-target="100" data-suffix="%">0</span>
+                    <p class="impact-label">Preservative-Free</p>
+                </article>
+                <article class="impact-item impact-item-text-only">
+                    <p class="impact-label impact-label-only">Traditional Bilona Method</p>
+                </article>
+            </div>
+        </section>
 
         <!-- FREQUENTLY ASKED QUESTIONS (placed immediately before the footer) -->
         <section class="faq-section" id="faq" aria-labelledby="faq-title">
