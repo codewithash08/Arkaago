@@ -1,35 +1,22 @@
 
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <!-- ARKAAGO Homepage -->
   <url>
     <loc>https://arkaago.in/</loc>
   </url>
-
-  <!-- 1 Litre Product -->
   <url>
     <loc>https://arkaago.in/productghee.html</loc>
   </url>
-
-  <!-- 500ml Product -->
   <url>
     <loc>https://arkaago.in/productghee2.html</loc>
   </url>
-
-  <!-- 250ml Product -->
   <url>
     <loc>https://arkaago.in/productghee3.html</loc>
   </url>
-
-  <!-- 2.5kg Product -->
   <url>
     <loc>https://arkaago.in/productghee4.html</loc>
   </url>
-
-  <!-- 5kg Product -->
   <url>
     <loc>https://arkaago.in/productghee5.html</loc>
   </url>
-
 </urlset>
