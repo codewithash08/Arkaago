@@ -12,22 +12,15 @@
 
 
 <!-- ARKAAGO Favicon -->
-<!-- ARKAAGO Favicon -->
+
 <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon.png?v=2">
 <link rel="apple-touch-icon" href="assets/favicon.png?v=2">
-
-
-
-
     <link rel="stylesheet" href="style.css">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link
         href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-
     <style>
          * {
             margin: 0;
@@ -46,7 +39,6 @@
         }
 
         /* NAVBAR */
-
         .navbar {
             width: 100%;
             min-height: 85px;
@@ -263,7 +255,7 @@
 
         .product-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 25px;
         }
 
@@ -299,8 +291,10 @@
         }
 
         .product-info h3 {
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
             font-size: 14px;
             font-weight: 600;
+            color: #26372b !important;
         }
 
         .product-info p {
@@ -1281,7 +1275,7 @@
         }
 
         html[data-theme="dark"] .product-info h3 {
-            color: #f0eee6;
+            color: #ffffff !important;
         }
 
         html[data-theme="dark"] .product-info p {
@@ -4082,6 +4076,149 @@
             }
         }
 
+
+
+        /* ARKAAGO BAG POLISH — cleaner product rows and remove actions */
+        .bag-items {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding: 18px 2px 22px;
+        }
+
+        .bag-item {
+            align-items: center;
+            gap: 15px;
+            margin: 0;
+            padding: 13px;
+            border: 1px solid rgba(182, 154, 112, .22);
+            border-radius: 16px;
+            background: rgba(255, 255, 255, .55);
+            box-shadow: 0 5px 18px rgba(38, 55, 43, .045);
+        }
+
+        .bag-item img {
+            flex: 0 0 82px;
+            width: 82px;
+            height: 88px;
+            border-radius: 12px;
+            object-fit: contain;
+            padding: 5px;
+            background: #f3eee4;
+        }
+
+        .bag-item-details h3 {
+            color: #26372b;
+            font-size: 14px;
+            line-height: 1.4;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .bag-item-details p {
+            color: #927b59;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .quantity-controls {
+            gap: 9px;
+            margin-top: 12px;
+        }
+
+        .quantity-controls button:not(.remove-button) {
+            width: 29px;
+            height: 29px;
+            border: 1px solid rgba(38, 55, 43, .2);
+            border-radius: 50%;
+            color: #26372b;
+            background: #fffdf8;
+            font-size: 16px;
+            transition: background .2s ease, border-color .2s ease;
+        }
+
+        .quantity-controls button:not(.remove-button):hover {
+            background: #e9eddf;
+            border-color: #9eaa91;
+        }
+
+        .remove-button,
+        .checkout-remove {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: auto !important;
+            min-height: 29px;
+            margin-left: 5px;
+            padding: 0 10px;
+            border: 1px solid rgba(164, 83, 66, .2) !important;
+            border-radius: 999px;
+            background: rgba(164, 83, 66, .055);
+            color: #a45a4b;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: .15px;
+            cursor: pointer;
+            transition: background .2s ease, border-color .2s ease, color .2s ease;
+        }
+
+        .remove-button:hover,
+        .checkout-remove:hover {
+            color: #873d32;
+            background: rgba(164, 83, 66, .12);
+            border-color: rgba(164, 83, 66, .38) !important;
+            transform: none;
+        }
+
+        .checkout-product-controls .checkout-remove {
+            margin-left: 7px;
+        }
+
+        /* Do not replay entrance animations whenever a cart item is removed. */
+        .arka-checkout.is-open .checkout-product,
+        .arka-checkout.is-open .checkout-product:nth-child(n) {
+            animation: none !important;
+        }
+
+        .checkout-product {
+            transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
+        }
+
+        .checkout-product:hover {
+            transform: none;
+            box-shadow: 0 7px 20px rgba(78, 57, 31, .055);
+        }
+
+        html[data-theme="dark"] .bag-item {
+            background: rgba(255, 255, 255, .045);
+            border-color: rgba(190, 190, 160, .16);
+            box-shadow: none;
+        }
+
+        html[data-theme="dark"] .bag-item-details h3,
+        html[data-theme="dark"] .quantity-controls button:not(.remove-button) {
+            color: #eee9dc;
+        }
+
+        html[data-theme="dark"] .quantity-controls button:not(.remove-button) {
+            background: #1b2a20;
+            border-color: #52624f;
+        }
+
+        html[data-theme="dark"] .remove-button,
+        html[data-theme="dark"] .checkout-remove {
+            color: #e0a094;
+            background: rgba(180, 90, 75, .1);
+            border-color: rgba(224, 160, 148, .22) !important;
+        }
+
+        @media (max-width: 480px) {
+            .bag-item { gap: 11px; padding: 10px; }
+            .bag-item img { flex-basis: 70px; width: 70px; height: 78px; }
+            .bag-item-details h3 { font-size: 13px; }
+            .quantity-controls { gap: 7px; }
+        }
+
     </style>
 </head>
 
@@ -4260,7 +4397,7 @@
                     <div class="product-image"><img src="assets/pot2.png" alt="A2 Gir Cow Ghee 1 Litre"></div>
                     <div class="product-info">
                         <div>
-                            <h3 style="font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;">A2 Gir Cow Ghee – 1 Litre</h3>
+                            <h3>A2 Gir Cow Ghee – 1 Litre</h3>
                             <p style="font-size:9px;font-weight:600;">PURE A2 GIR COW GHEE</p>
                             <p>Traditional Bilona method</p>
                         </div>
@@ -4271,6 +4408,96 @@
                     </div>
                     <button class="add-button" data-product-id="4"
                         onclick="event.stopPropagation();addToBag(4,'A2 Gir Cow Ghee – 1 Litre',1700,'assets/pot2.png')">Add
+                        to Bag +</button>
+                </article>
+
+                <article class="product-card" role="button" tabindex="0"
+                    onclick="window.location.href='productghee2.html'"
+                    onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='productghee2.html'}">
+                    <div class="product-image"><img src="assets/ghee500ml.img" alt="A2 Gir Cow Ghee 500ml"></div>
+                    <div class="product-info">
+                        <div>
+                            <h3>A2 Gir Cow Ghee – 500ml</h3>
+                            <p style="font-size:9px;font-weight:600;">PURE A2 GIR COW GHEE</p>
+                            <p>Traditional Bilona method</p>
+                        </div>
+                        <div class="product-price-block">
+                            <strong class="product-price-current">₹900</strong>
+                            <div class="product-price-offer">
+                                <span class="product-price-original">₹1,150</span>
+                                <span class="product-price-discount">22% OFF</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="add-button" data-product-id="5"
+                        onclick="event.stopPropagation();addToBag(5,'A2 Gir Cow Ghee – 500ml',900,'assets/ghee500ml.img')">Add
+                        to Bag +</button>
+                </article>
+
+                <article class="product-card" role="button" tabindex="0"
+                    onclick="window.location.href='productghee3.html'"
+                    onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='productghee3.html'}">
+                    <div class="product-image"><img src="assets/ghee250ml.img" alt="A2 Gir Cow Ghee 250ml"></div>
+                    <div class="product-info">
+                        <div>
+                            <h3>A2 Gir Cow Ghee – 250ml</h3>
+                            <p style="font-size:9px;font-weight:600;">PURE A2 GIR COW GHEE</p>
+                            <p>Traditional Bilona method</p>
+                        </div>
+                        <div class="product-price-block">
+                            <strong class="product-price-current">₹450</strong>
+                        </div>
+                    </div>
+                    <button class="add-button" data-product-id="6"
+                        onclick="event.stopPropagation();addToBag(6,'A2 Gir Cow Ghee – 250ml',450,'assets/ghee250ml.img')">Add
+                        to Bag +</button>
+                </article>
+
+                <!-- 2.5kg Product Card -->
+                <article class="product-card" role="button" tabindex="0"
+                    onclick="window.location.href='productghee4.html'"
+                    onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='productghee4.html'}">
+                    <div class="product-image"><img src="assets/ghee25kg.img" alt="A2 Gir Cow Ghee 2.5kg" loading="lazy"></div>
+                    <div class="product-info">
+                        <div>
+                            <h3>A2 Gir Cow Ghee – 2.5kg</h3>
+                            <p style="font-size:9px;font-weight:600;">PURE A2 GIR COW GHEE</p>
+                            <p>Traditional Bilona method</p>
+                        </div>
+                        <div class="product-price-block">
+                            <strong class="product-price-current">₹4,150</strong>
+                            <div class="product-price-offer">
+                                <span class="product-price-original">₹5,759</span>
+                                <span class="product-price-discount">28% OFF</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="add-button" data-product-id="7"
+                        onclick="event.stopPropagation();addToBag(7,'A2 Gir Cow Ghee – 2.5kg',4150,'assets/ghee2.5kg.img')">Add
+                        to Bag +</button>
+                </article>
+
+                <!-- 5kg Product Card -->
+                <article class="product-card" role="button" tabindex="0"
+                    onclick="window.location.href='productghee5.html'"
+                    onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='productghee5.html'}">
+                    <div class="product-image"><img src="assets/ghee5kg.img" alt="A2 Gir Cow Ghee 5kg" loading="lazy"></div>
+                    <div class="product-info">
+                        <div>
+                            <h3>A2 Gir Cow Ghee – 5kg</h3>
+                            <p style="font-size:9px;font-weight:600;">PURE A2 GIR COW GHEE</p>
+                            <p>Traditional Bilona method</p>
+                        </div>
+                        <div class="product-price-block">
+                            <strong class="product-price-current">₹8,300</strong>
+                            <div class="product-price-offer">
+                                <span class="product-price-original">₹11,500</span>
+                                <span class="product-price-discount">28% OFF</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="add-button" data-product-id="8"
+                        onclick="event.stopPropagation();addToBag(8,'A2 Gir Cow Ghee – 5kg',8300,'assets/ghee5kg.img')">Add
                         to Bag +</button>
                 </article>
 
@@ -5112,7 +5339,7 @@
 
                 remove.className = "checkout-remove";
 
-                remove.textContent = "♜";
+                remove.textContent = "Remove";
 
                 remove.title = "Remove product";
 
@@ -5308,7 +5535,9 @@ Please confirm my order.`;
            PRODUCT DETAIL PAGE + DEMO CATALOGUE
         ========================================= */
         const arkaagoProducts = {
-            4: { id: 4, name: "A2 Gir Cow Ghee – 1 Litre", price: 1700, originalPrice: 2300, discount: "26% OFF", image: "assets/pot2.png", pack: "1 Litre" }
+            4: { id: 4, name: "A2 Gir Cow Ghee – 1 Litre", price: 1700, originalPrice: 2300, discount: "26% OFF", image: "assets/pot2.png", pack: "1 Litre" },
+            7: { id: 7, name: "A2 Gir Cow Ghee – 2.5kg", price: 4150, originalPrice: 5759, discount: "28% OFF", image: "assets/ghee2.5kg.img", pack: "2.5kg" },
+            8: { id: 8, name: "A2 Gir Cow Ghee – 5kg", price: 8300, originalPrice: 11500, discount: "28% OFF", image: "assets/ghee5kg.img", pack: "5kg" }
         };
         let activeDetailProduct = arkaagoProducts[4];
         let detailQuantity = 1;
