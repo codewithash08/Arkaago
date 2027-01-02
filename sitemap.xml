@@ -7,9 +7,30 @@
     <loc>https://arkaago.in/</loc>
   </url>
 
-  <!-- ARKAAGO Ghee Product Page -->
+  <!-- 1 Litre Product Page -->
   <url>
     <loc>https://arkaago.in/productghee.html</loc>
   </url>
 
+  <!-- 500ml Product Page -->
+  <url>
+    <loc>https://arkaago.in/productghee2.html</loc>
+  </url>
+
+  <!-- 250ml Product Page -->
+  <url>
+    <loc>https://arkaago.in/productghee3.html</loc>
+  </url>
+
+  <!-- 2.5kg Product Page -->
+  <url>
+    <loc>https://arkaago.in/productghee4.html</loc>
+  </url>
+
+  <!-- 5kg Product Page -->
+  <url>
+    <loc>https://arkaago.in/productghee5.html</loc>
+  </url>
+
 </urlset>
+
